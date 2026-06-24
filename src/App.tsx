@@ -301,11 +301,10 @@ export default function App() {
                 <button
                   id="lobby-audio-settings-toggle-btn"
                   onClick={() => { setShowAudioSettings(!showAudioSettings); }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border-2 border-slate-900 text-slate-800 dark:text-amber-400 rounded-xl transition-all shadow-[3px_3px_0px_rgba(0,0,0,0.9)] active:scale-95"
+                  className="p-2.5 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border-2 border-slate-900 text-slate-800 dark:text-amber-400 rounded-xl transition-all shadow-[3px_3px_0px_rgba(0,0,0,0.9)] active:scale-95 flex items-center justify-center cursor-pointer"
                   title="Classroom Audio Controls"
                 >
                   {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-500" /> : <VolumeX className="w-4 h-4 text-red-500" />}
-                  <span className="text-[11px] font-extrabold uppercase font-mono tracking-wider">Classroom Music</span>
                 </button>
 
                 {showAudioSettings && (
@@ -374,6 +373,16 @@ export default function App() {
                   </>
                 )}
               </div>
+
+              {/* Lobby Theme Toggler */}
+              <button
+                id="lobby-theme-toggle-btn"
+                onClick={() => setDarkMode(!darkMode)}
+                className="p-2.5 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border-2 border-slate-900 text-slate-700 dark:text-amber-400 rounded-xl transition-all shadow-[3px_3px_0px_rgba(0,0,0,0.9)] active:scale-95 flex items-center justify-center cursor-pointer"
+                title={darkMode ? 'Switch to Light Theme' : 'Switch to eye-safe Dark Theme'}
+              >
+                {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
             </div>
           </div>
 

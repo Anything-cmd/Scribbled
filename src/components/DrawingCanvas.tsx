@@ -28,7 +28,7 @@ export default function DrawingCanvas({
   isLocked = false 
 }: DrawingCanvasProps) {
   // Canvas scale & dimension
-  const canvasWidth = 800;
+  const canvasWidth = 1000;
   const canvasHeight = 600;
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
