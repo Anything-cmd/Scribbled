@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "Player": {
+      "title": "Player",
+      "description": "Multiplayer gamer schema",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "score": { "type": "integer" },
+        "isHost": { "type": "boolean" },
+        "isReady": { "type": "boolean" },
+        "isDrawing": { "type": "boolean" },
+        "hasGuessedCorrectly": { "type": "boolean" }
+      },
+      "required": ["uid", "name", "score", "isHost", "isReady", "isDrawing", "hasGuessedCorrectly"]
+    },
+    "RoomSettings": {
+      "title": "RoomSettings",
+      "description": "Configuration items for match",
+      "type": "object",
+      "properties": {
+        "maxPlayers": { "type": "integer" },
+        "roundsCount": { "type": "integer" },
+        "drawTimeLimit": { "type": "integer" },
+        "category": { "type": "string" },
+        "customWordsOnly": { "type": "boolean" },
+        "language": { "type": "string" }
+      },
+      "required": ["maxPlayers", "roundsCount", "drawTimeLimit", "category", "customWordsOnly", "language"]
+    },
+    "GameRoom": {
+      "title": "GameRoom",
+      "description": "Information about a shared scribble drawing room",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "status": { "type": "string" },
+        "settings": { "$ref": "RoomSettings" },
+        "currentRound": { "type": "integer" },
+        "currentDrawingUser": { "type": "string" },
+        "currentWord": { "type": "string" },
+        "currentWordHint": { "type": "string" },
+        "timerLeft": { "type": "integer" },
+        "canvasState": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "hostId": { "type": "string" }
+      },
+      "required": ["id", "roomCode", "status", "settings", "currentRound", "timerLeft", "createdAt", "hostId"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Lobby chat message document",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "integer" },
+        "isSystem": { "type": "boolean" },
+        "isCorrectGuess": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "userName", "text", "timestamp", "isSystem", "isCorrectGuess"]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": "GameRoom",
+      "description": "Active game room and players"
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Lobby-wide or room chat log messages"
+    }
+  }
+}

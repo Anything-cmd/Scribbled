@@ -1,0 +1,6 @@
+{
+  "name": "Scribble Web App",
+  "description": "An advanced modern Scribble drawing and multiplayer guessing app with layers, drawing replays, word databases, real-time lobbies, and statistics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
